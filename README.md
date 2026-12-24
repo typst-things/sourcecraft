@@ -64,7 +64,7 @@ Use the function directly to control parameters per diagram:
 
 You can read `.java` or `.cs` files directly with Typst's `read()` function, keeping the diagram in sync with your real code.
 
-```typst
+```typst no-run
 #import "@preview/sourcecraft:0.2.0": source-diagram
 
 #let src = (
@@ -85,7 +85,7 @@ You can read `.java` or `.cs` files directly with Typst's `read()` function, kee
 
 You can interleave `@Layout` annotations without modifying the source files:
 
-```typst
+```typst no-run
 #let src = (
   "@Layout(level=0, order=0)",
   read("src/model/Animal.java"),
@@ -105,7 +105,7 @@ You can interleave `@Layout` annotations without modifying the source files:
 - **Fit to width (`fit`)**: By default (`true`), the diagram scales to fit the page.
 - **Maximum height (`max-height`)**: Limits the diagram height to avoid page breaks.
 
-```typst
+```typst no-run
 #source-diagram(src, grammar: "java", max-height: 12cm)
 ```
 

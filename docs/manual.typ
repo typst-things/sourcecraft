@@ -2,7 +2,7 @@
 // sourcecraft — Manual
 // =============================================================================
 
-#import "../src/lib.typ": source-diagram, setup-sourceuml
+#import "@preview/sourcecraft:0.2.0": source-diagram, setup-sourceuml
 
 #set page(paper: "a4", margin: (x: 2cm, y: 2.5cm))
 #set text(font: "Segoe UI", size: 11pt)
@@ -166,10 +166,10 @@ ou `.cs` diretamente com `read()`:
 #import "@preview/sourcecraft:0.2.0": source-diagram
 
 #let src = (
-  read("../tests/java/Alimentavel.java"),
-  read("../tests/java/Animal.java"),
-  read("../tests/java/Gato.java"),
-  read("../tests/java/Cachorro.java"),
+  read("java/Alimentavel.java"),
+  read("java/Animal.java"),
+  read("java/Gato.java"),
+  read("java/Cachorro.java"),
 ).join("\n\n")
 
 #source-diagram(src, grammar: "java", max-height: 8cm)
@@ -181,20 +181,20 @@ Você pode intercalar strings literais com `read()` para injetar anotações
 ```typst
 #let src = (
   "@Layout(level=1, order=0)",
-  read("../tests/java/Alimentavel.java"),
-  read("../tests/java/Animal.java"),
-  read("../tests/java/Gato.java"),
-  read("../tests/java/Cachorro.java"),
+  read("java/Alimentavel.java"),
+  read("java/Animal.java"),
+  read("java/Gato.java"),
+  read("java/Cachorro.java"),
 ).join("\n\n")
 
 #source-diagram(src, grammar: "java", max-height: 8cm)
 ```
 #let src = (
   "@Layout(level=1, order=0)",
-  read("../tests/java/Alimentavel.java"),
-  read("../tests/java/Animal.java"),
-  read("../tests/java/Gato.java"),
-  read("../tests/java/Cachorro.java"),
+  read("java/Alimentavel.java"),
+  read("java/Animal.java"),
+  read("java/Gato.java"),
+  read("java/Cachorro.java"),
 ).join("\n\n")
 
 #source-diagram(src, grammar: "java", max-height: 8cm)
