@@ -67,7 +67,7 @@ específica. O pacote:
 
 
 ```typst
-#import "@preview/sourcecraft:0.1.0": setup-sourceuml, source-diagram
+#import "@preview/sourcecraft:0.2.0": setup-sourceuml, source-diagram
 ```
 
 // ===========================================================================
@@ -81,7 +81,7 @@ em documentos onde você quer mostrar exemplos de código sem renderizá-los —
 prefira a função direta nesses casos.*
 
 ```typst
-#import "@preview/sourcecraft:0.1.0": setup-sourceuml
+#import "@preview/sourcecraft:0.2.0": setup-sourceuml
 #show: setup-sourceuml
 ```
 
@@ -115,7 +115,7 @@ As linguagens suportadas são:
 Use a função diretamente para controlar parâmetros por diagrama:
 
 ```typst
-#import "@preview/sourcecraft:0.1.0": source-diagram
+#import "@preview/sourcecraft:0.2.0": source-diagram
 
 #source-diagram(
   "class Foo { private Bar bar; }",
@@ -163,7 +163,7 @@ Em vez de colar código dentro do documento Typst, leia os arquivos `.java`
 ou `.cs` diretamente com `read()`:
 
 ```typst
-#import "@preview/sourcecraft:0.1.0": source-diagram
+#import "@preview/sourcecraft:0.2.0": source-diagram
 
 #let src = (
   read("../tests/java/Alimentavel.java"),

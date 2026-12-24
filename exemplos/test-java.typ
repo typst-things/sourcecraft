@@ -1,4 +1,4 @@
-//#import "@preview/sourcecraft:0.1.0": source-diagram, setup-sourceuml
+//#import "@preview/sourcecraft:0.2.0": source-diagram, setup-sourceuml
 #import "../src/lib.typ": source-diagram, setup-sourceuml
 #set page(paper: "a4", flipped: true)
 //#set page(width: auto)

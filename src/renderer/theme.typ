@@ -22,7 +22,7 @@
   font: (
     class-name-size: 11pt,
     member-size: 9pt,
-    member-font: "Consolas",
+    member-font: "DejaVu Sans Mono",
     stereotype-size: 8pt,
   ),
   // Visibility icon colors

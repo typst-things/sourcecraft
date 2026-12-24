@@ -16,7 +16,7 @@ Generate UML class diagrams directly in Typst from Java or C# source code, built
 Add the package to your Typst project:
 
 ```typst
-#import "@preview/sourcecraft:0.1.0": setup-sourceuml, source-diagram
+#import "@preview/sourcecraft:0.2.0": setup-sourceuml, source-diagram
 ```
 
 ## Usage
@@ -26,7 +26,7 @@ Add the package to your Typst project:
 Enable the code-fence interceptor with `setup-sourceuml`:
 
 ```typst
-#import "@preview/sourcecraft:0.1.0": setup-sourceuml
+#import "@preview/sourcecraft:0.2.0": setup-sourceuml
 #show: setup-sourceuml
 ```
 
@@ -47,7 +47,7 @@ class Produto {
 Use the function directly to control parameters per diagram:
 
 ```typst
-#import "@preview/sourcecraft:0.1.0": source-diagram
+#import "@preview/sourcecraft:0.2.0": source-diagram
 
 #source-diagram(
   "class Foo { private Bar bar; }",
@@ -65,7 +65,7 @@ Use the function directly to control parameters per diagram:
 You can read `.java` or `.cs` files directly with Typst's `read()` function, keeping the diagram in sync with your real code.
 
 ```typst
-#import "@preview/sourcecraft:0.1.0": source-diagram
+#import "@preview/sourcecraft:0.2.0": source-diagram
 
 #let src = (
   read("src/model/Animal.java"),

@@ -26,7 +26,7 @@
     if member-len > max-len { max-len = member-len }
   }
 
-  // 9pt Consolas: ~5.4pt/char ≈ 0.20cm/char + inset padding (~1.2cm total)
+  // 9pt DejaVu Sans Mono: ~5.4pt/char ≈ 0.20cm/char + inset padding (~1.2cm total)
   calc.max(max-len * 0.20 + 1.2, 3.0)
 }
 

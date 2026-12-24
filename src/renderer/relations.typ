@@ -65,6 +65,10 @@
   ),
 )
 
+/// Smallest font size a relation label is shrunk to when it does not fit
+/// between the boxes it connects.
+#let _min-label-size = 5pt
+
 /// Point where the ray from a box center toward `target` leaves the box.
 ///
 /// - center (tuple): (x, y) center of the box
@@ -259,11 +263,32 @@
   // Midpoint for label
   if rel.label != none {
     let offset-y = 0.3
-    let target-y = if use-curve { curve-mid-y + offset-y } else { mid-y + offset-y }
+    let label-x = curve-mid-x
+    let label-y = if use-curve { curve-mid-y } else { mid-y }
+    let label-size = theme.relation.label-size
+
+    // Straight line between known box borders: center the label on the
+    // visible segment and shrink its font when it is wider than the gap
+    // between the boxes (minus the end marks), so it never overlaps a box.
+    if not use-curve and type(from-point) == array and type(to-point) == array {
+      label-x = (from-point.at(0) + to-point.at(0)) / 2
+      label-y = (from-point.at(1) + to-point.at(1)) / 2
+      let gap-x = calc.abs(to-point.at(0) - from-point.at(0))
+      let gap-y = calc.abs(to-point.at(1) - from-point.at(1))
+      if gap-x > gap-y {
+        let marks = (style.start-mark, style.end-mark).filter(m => m != none).len()
+        let available = (gap-x - marks * 0.45 - 0.2) * 1cm
+        let width = measure(text(size: label-size, style: "italic")[#rel.label]).width
+        if width > available and available > 0pt {
+          label-size = calc.max(label-size * (available / width), _min-label-size)
+        }
+      }
+    }
+
     cetz.draw.content(
-      (curve-mid-x, target-y),
+      (label-x, label-y + offset-y),
       anchor: "south",
-      text(size: theme.relation.label-size, style: "italic")[#rel.label],
+      text(size: label-size, style: "italic")[#rel.label],
     )
   }
 

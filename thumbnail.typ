@@ -9,7 +9,7 @@
 
 ````typ
 
-#import "@preview/sourcecraft:0.1.0": setup-sourceuml
+#import "@preview/sourcecraft:0.2.0": setup-sourceuml
 
 #show: setup-sourceuml
 
